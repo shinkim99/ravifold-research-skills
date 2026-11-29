@@ -7,6 +7,7 @@ Compare the last completed cycle, charge/discharge mapping, active mass, baselin
 
 Run `python scripts/audit_cycle_rate.py references/sample.json` from this skill folder. The sample is synthetic.
 
+For a same-cell recovery calculation, add `--calculate-recovery`. Supply the declared completed range, baseline and return cycle groups at the same nominal rate, and positive discharge capacity magnitudes (mAh; zero is allowed). The CLI checks a selected row's nominal `discharge_rate_c` when supplied. Mass and a reported value are optional in this mode. The status is `calculated`. Use the default command for a full report audit.
 
 # 사이클·율특성 검수
 
@@ -19,5 +20,13 @@ Run `python scripts/audit_cycle_rate.py references/sample.json` from this skill 
 ```sh
 python /path/to/audit_cycle_rate.py /path/to/comparison.json
 ```
+
+같은 셀에서 기준율로 돌아왔을 때의 용량 복귀율만 구하려면 `--calculate-recovery`를 붙인다. 예를 들어 0.1C 기준 방전량이 0.90, 0.95 mAh이고 고율 시험 뒤 0.1C 복귀 방전량이 0.89, 0.91 mAh라면 두 평균의 비는 97.30%다. 같은 셀의 활물질 질량은 이 비에서 약분된다.
+
+```sh
+python scripts/audit_cycle_rate.py references/sample.json --calculate-recovery
+```
+
+이 모드에는 완료 범위, `protocol.baseline`·`protocol.recovery`의 C-rate와 사이클 번호, 완료 사이클별 방전량(mAh)이 필요하다. 시험 기록에서 확인한 셀·방전 방향·구간을 사용한다. 선택한 사이클에 `discharge_rate_c`가 있으면 프로토콜과 대조한다. 이 필드는 장비의 순간 전류 추정치가 아니라 해당 스텝의 명목 방전율이다. `reported`와 질량은 생략할 수 있다. 출력 `calculated`는 원자료 복귀율 계산만 뜻한다. 보고서와 비교하려면 옵션을 생략한다.
 
 `protocol`과 `source`에는 독립 확인한 근거를, `reported`에는 실제 보고 값과 그 계산에 사용한 사이클·C-rate·질량을 넣는다. `passed`는 지정한 비교 범위가 일치한 경우다. `mismatch`는 계산·선택·범위 차이가 있는 경우이고, `invalid_input`은 필요한 원자료를 확인할 수 없거나 입력 계약이 맞지 않는 경우다. 장비 원본 파싱, 스텝 방향 매핑의 정확성, 물리 해석은 각각 별도 근거를 확인한다.

@@ -15,11 +15,11 @@ class CycleRateAuditTests(unittest.TestCase):
     def setUp(self):
         self.sample = json.loads((ROOT / "references/sample.json").read_text(encoding="utf-8"))
 
-    def audit(self, data):
+    def audit(self, data, *options):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "result.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            run = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/audit_cycle_rate.py"), str(path)],
+            run = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/audit_cycle_rate.py"), str(path), *options],
                                  capture_output=True, text=True)
         return run.returncode, json.loads(run.stdout)
 
@@ -69,3 +69,28 @@ class CycleRateAuditTests(unittest.TestCase):
     def test_signed_input_requires_explicit_normalization(self):
         self.sample["source"][0]["discharge_mah"] = "-0.9"
         self.assertEqual(self.audit(self.sample)[0], 2)
+
+    def test_recovery_only_uses_absolute_discharge_and_reports_scope(self):
+        self.sample["protocol"].pop("active_mass_mg")
+        self.sample.pop("reported")
+        for row in self.sample["source"]:
+            row.pop("charge_mah", None)
+        self.assertEqual(self.audit(self.sample)[0], 2)
+        code, result = self.audit(self.sample, "--calculate-recovery")
+        self.assertEqual((code, result["status"], result["scope"]), (0, "calculated", "recovery_only"))
+        self.assertEqual(Decimal(result["baseline_discharge_mah"]), Decimal("0.925"))
+        self.assertEqual(Decimal(result["recovery_percent"]), Decimal(18000) / 185)
+        self.assertEqual(result["recovery_cycles"], [4, 5])
+
+    def test_recovery_only_checks_rate_completion_and_denominator(self):
+        for fault in ("rate", "incomplete", "zero"):
+            with self.subTest(fault=fault):
+                data = copy.deepcopy(self.sample)
+                if fault == "rate":
+                    data["source"][3]["discharge_rate_c"] = "1"
+                elif fault == "incomplete":
+                    data["protocol"]["recovery"]["cycles"] = [6]
+                else:
+                    for row in data["source"][:2]:
+                        row["discharge_mah"] = "0"
+                self.assertEqual(self.audit(data, "--calculate-recovery")[0], 2)

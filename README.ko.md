@@ -2,7 +2,7 @@
 
 # Ravifold Research Audit Skills · 라피폴드
 
-[English](README.md) · [v0.1.0 다운로드](https://github.com/shinkim99/ravifold-research-skills/releases/tag/v0.1.0) · [라피폴드 도구 모음](https://github.com/shinkim99/ravifold-workflow-skills/blob/main/README.ko.md)
+[English](README.md) · [v0.2.0 다운로드](https://github.com/shinkim99/ravifold-research-skills/releases/tag/v0.2.0) · [라피폴드 도구 모음](https://github.com/shinkim99/ravifold-workflow-skills/blob/main/README.ko.md)
 
 **라피폴드(Ravifold) 제작** · Codex + Claude Code
 
@@ -23,6 +23,16 @@
 python scripts/audit_cycle_rate.py references/sample.json
 python scripts/audit_percolation.py references/sample.json
 ```
+
+### 방전량(mAh)에서 복귀율 구하기
+
+같은 셀에서 기준과 복귀 구간의 평균 방전량을 나누면 활물질 질량이 약분됩니다. 개별 질량이나 대조할 보고값이 없을 때 다음 명령으로 원자료 복귀율을 계산하세요.
+
+```sh
+python scripts/audit_cycle_rate.py references/sample.json --calculate-recovery
+```
+
+결과에는 각 구간의 평균 mAh와 사이클 번호가 함께 나옵니다. Cambridge 전전지 3615는 0.5C 복귀율이 98.34235%, 반전지 2365는 99.65738%였습니다. 방향과 구간을 동일하게 매핑한 뒤 cellpy-core 0.2.6 사이클 요약에서 구한 비율과의 차이는 0.0000000001%p 이내였습니다. 두 값은 원자료에서 재계산한 결과이며, 대조할 독립 보고값은 미확인입니다. [Cambridge](https://doi.org/10.17863/CAM.95738) · [cellpy-core](https://github.com/cellpy/cellpy-core)
 
 ## 검증 근거
 

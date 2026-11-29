@@ -2,7 +2,7 @@
 
 # Ravifold Research Audit Skills
 
-[한국어](README.ko.md) · [Download v0.1.0](https://github.com/shinkim99/ravifold-research-skills/releases/tag/v0.1.0) · [All Ravifold tools](https://github.com/shinkim99/ravifold-workflow-skills)
+[한국어](README.ko.md) · [Download v0.2.0](https://github.com/shinkim99/ravifold-research-skills/releases/tag/v0.2.0) · [All Ravifold tools](https://github.com/shinkim99/ravifold-workflow-skills)
 
 **A Ravifold project** · Codex + Claude Code
 
@@ -23,6 +23,16 @@ Run the included example from within either skill directory.
 python scripts/audit_cycle_rate.py references/sample.json
 python scripts/audit_percolation.py references/sample.json
 ```
+
+### Recovery from discharge capacity in mAh
+
+For one cell, active mass cancels in the ratio of mean discharge capacities. Run the following command when the individual mass or a reported result is unavailable.
+
+```sh
+python scripts/audit_cycle_rate.py references/sample.json --calculate-recovery
+```
+
+The result gives both mean capacities in mAh and the cycle numbers used. On the same 0.5C baseline and return steps, the Cambridge full cell 3615 gave 98.34235% and half-cell 2365 gave 99.65738%. Ratios taken from cellpy-core 0.2.6 cycle summaries agreed within 0.0000000001 percentage points after the same direction and phase mapping. These are reconstructed values. The source provides no independent reported recovery for this check. [Cambridge](https://doi.org/10.17863/CAM.95738) · [cellpy-core](https://github.com/cellpy/cellpy-core)
 
 ## Validation evidence
 
