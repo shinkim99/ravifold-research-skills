@@ -1,10 +1,10 @@
 ![Ravifold 종이 접기 이미지](docs/ravifold-cover.webp)
 
-# 연구 데이터 검수 스킬
+# Ravifold Research Audit Skills · 라피폴드
 
 [English](README.md) · [v0.1.0 다운로드](https://github.com/shinkim99/ravifold-research-skills/releases/tag/v0.1.0)
 
-**Ravifold** · Codex + Claude Code
+**라피폴드(Ravifold) 제작** · Codex + Claude Code
 
 배터리 율특성 보고서와 CNT 전도도 측정값을 독립 검수하는 Python 기반 Agent Skill입니다. 각 ZIP에 실행 절차, 검수기, 바로 실행할 수 있는 합성 예제가 들어 있습니다.
 

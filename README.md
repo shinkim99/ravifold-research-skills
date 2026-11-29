@@ -1,10 +1,10 @@
 ![Ravifold folded-paper cover](docs/ravifold-cover.webp)
 
-# Research Audit Skills
+# Ravifold Research Audit Skills
 
 [한국어](README.ko.md) · [Download v0.1.0](https://github.com/shinkim99/ravifold-research-skills/releases/tag/v0.1.0)
 
-**Ravifold** · Codex + Claude Code
+**A Ravifold project** · Codex + Claude Code
 
 Two Python-backed Agent Skills for auditing battery rate reports and CNT conductivity measurements. Each ZIP includes the skill instructions, a command-line checker, and a runnable synthetic example.
 
