@@ -2,7 +2,7 @@
 
 # Ravifold Research Audit Skills
 
-[한국어](README.ko.md) · [Download v0.1.0](https://github.com/shinkim99/ravifold-research-skills/releases/tag/v0.1.0)
+[한국어](README.ko.md) · [Download v0.1.0](https://github.com/shinkim99/ravifold-research-skills/releases/tag/v0.1.0) · [All Ravifold tools](https://github.com/shinkim99/ravifold-workflow-skills)
 
 **A Ravifold project** · Codex + Claude Code
 

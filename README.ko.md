@@ -2,7 +2,7 @@
 
 # Ravifold Research Audit Skills · 라피폴드
 
-[English](README.md) · [v0.1.0 다운로드](https://github.com/shinkim99/ravifold-research-skills/releases/tag/v0.1.0)
+[English](README.md) · [v0.1.0 다운로드](https://github.com/shinkim99/ravifold-research-skills/releases/tag/v0.1.0) · [라피폴드 도구 모음](https://github.com/shinkim99/ravifold-workflow-skills/blob/main/README.ko.md)
 
 **라피폴드(Ravifold) 제작** · Codex + Claude Code
 
