@@ -1,0 +1,20 @@
+{
+  "schema": "cnt-percolation-audit/1",
+  "loading_basis": "wt_percent",
+  "minimum_independent_specimens": 2,
+  "conductivity_criterion_s_m": "1",
+  "measurements": [
+    {"direction": "in_plane", "loading_percent": "0.1", "specimen_id": "i1", "below_detection_s_m": "0.4"},
+    {"direction": "in_plane", "loading_percent": "0.1", "specimen_id": "i2", "conductivity_s_m": "0.6"},
+    {"direction": "in_plane", "loading_percent": "0.2", "specimen_id": "i3", "conductivity_s_m": "0.9"},
+    {"direction": "in_plane", "loading_percent": "0.2", "specimen_id": "i4", "conductivity_s_m": "1.2"},
+    {"direction": "in_plane", "loading_percent": "0.3", "specimen_id": "i5", "conductivity_s_m": "1.4"},
+    {"direction": "in_plane", "loading_percent": "0.3", "specimen_id": "i6", "conductivity_s_m": "1.5"},
+    {"direction": "through_plane", "loading_percent": "0.1", "specimen_id": "t1", "conductivity_s_m": "0.3"},
+    {"direction": "through_plane", "loading_percent": "0.1", "specimen_id": "t2", "conductivity_s_m": "0.4"},
+    {"direction": "through_plane", "loading_percent": "0.3", "specimen_id": "t3", "conductivity_s_m": "0.6"},
+    {"direction": "through_plane", "loading_percent": "0.3", "specimen_id": "t4", "conductivity_s_m": "0.8"},
+    {"direction": "through_plane", "loading_percent": "0.5", "specimen_id": "t5", "conductivity_s_m": "1.5"},
+    {"direction": "through_plane", "loading_percent": "0.5", "specimen_id": "t6", "conductivity_s_m": "2.0"}
+  ]
+}

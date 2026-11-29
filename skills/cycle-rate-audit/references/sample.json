@@ -1,0 +1,33 @@
+{
+  "schema": "cycle-rate-audit/1",
+  "absolute_tolerance": "0.01",
+  "protocol": {
+    "active_mass_mg": "5.0",
+    "first_completed_cycle": 1,
+    "last_completed_cycle": 5,
+    "baseline": {"rate_c": "0.1", "cycles": [1, 2]},
+    "recovery": {"rate_c": "0.1", "cycles": [4, 5]}
+  },
+  "source": [
+    {"cycle": 1, "complete": true, "charge_mah": "1.0", "discharge_mah": "0.9"},
+    {"cycle": 2, "complete": true, "charge_mah": "1.0", "discharge_mah": "0.95"},
+    {"cycle": 3, "complete": true, "charge_mah": "0.8", "discharge_mah": "0.75"},
+    {"cycle": 4, "complete": true, "charge_mah": "1.0", "discharge_mah": "0.89"},
+    {"cycle": 5, "complete": true, "charge_mah": "1.0", "discharge_mah": "0.91"},
+    {"cycle": 6, "complete": false}
+  ],
+  "reported": {
+    "active_mass_mg": "5.0",
+    "last_completed_cycle": 5,
+    "baseline": {"rate_c": "0.1", "cycles": [1, 2]},
+    "recovery": {"rate_c": "0.1", "cycles": [4, 5]},
+    "recovery_percent": "97.30",
+    "cycles": [
+      {"cycle": 1, "discharge_mah_g": "180", "coulombic_efficiency_percent": "90"},
+      {"cycle": 2, "discharge_mah_g": "190", "coulombic_efficiency_percent": "95"},
+      {"cycle": 3, "discharge_mah_g": "150", "coulombic_efficiency_percent": "93.75"},
+      {"cycle": 4, "discharge_mah_g": "178", "coulombic_efficiency_percent": "89"},
+      {"cycle": 5, "discharge_mah_g": "182", "coulombic_efficiency_percent": "91"}
+    ]
+  }
+}
